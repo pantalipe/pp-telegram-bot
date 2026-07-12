@@ -1,4 +1,7 @@
 .env
+.env.local
+.env.production
+# .env.example is intentionally NOT ignored — it is committed as documentation
 __pycache__/
 *.pyc
 *.pyo
