@@ -41,13 +41,15 @@ cp .env.example .env
 python bot.py
 ```
 
-### 4. Run on VPS with pm2
+### 4. Validate and deploy
 
-```bash
-# Copy .env to VPS, then:
-pm2 start ecosystem.config.js
-pm2 save
-```
+Run the local suite with python -m unittest discover -s tests.
+Run python bot.py --check-config with a fake token of the right format to
+validate configuration without network or polling. The bot reports quote
+timestamps in UTC and labels stale cached data.
+
+For PM2, build the release-specific .venv and follow [the VPS cutover guide](docs/vps-cutover.md).
+Do not start a second poller using the production token.
 
 ## Environment variables
 

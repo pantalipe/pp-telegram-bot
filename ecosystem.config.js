@@ -1,11 +1,12 @@
+const path = require("node:path");
+
 module.exports = {
   apps: [
     {
       name: "telegramBot",
       script: "bot.py",
-      interpreter: "python",
-      cwd: "/root/pp-telegram-bot",
-      env_file: "/root/pp-telegram-bot/.env",
+      interpreter: path.join(__dirname, ".venv", "bin", "python"),
+      cwd: __dirname,
       restart_delay: 5000,
       max_restarts: 10,
       autorestart: true,
