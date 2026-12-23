@@ -17,6 +17,7 @@ from telegram.ext import (
     filters,
 )
 from web3 import Web3
+from jobs_telegram import install_jobs
 
 # ---------------------------------------------------------------------------
 # Config
@@ -169,6 +170,7 @@ def main(argv=None) -> int:
         print("Configuration OK (offline; no polling)")
         return 0
     app = ApplicationBuilder().token(token).build()
+    install_jobs(app)
     app.add_handler(CommandHandler("hello", cmd_hello))
     app.add_handler(CommandHandler("contract", cmd_contract))
     app.add_handler(CommandHandler("site", cmd_site))
